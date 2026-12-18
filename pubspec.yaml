@@ -1,0 +1,51 @@
+name: app_my_marcado
+description: "Aplicativo para leitura de NFC-e/NF-e e consulta de produtos."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+  flutter: '>=3.32.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Ícones no estilo iOS.
+  cupertino_icons: ^1.0.8
+
+  # Hash SHA-256 usado na verificação de Certificate Pinning.
+  crypto: ^3.0.8
+
+  # Cliente HTTP com interceptors, timeouts e tratamento de erros.
+  dio: ^5.11.1
+
+  # Gerenciamento de estado reativo.
+  flutter_riverpod: ^2.6.1
+
+  # Armazenamento criptografado para tokens/API keys (nunca SharedPreferences).
+  flutter_secure_storage: ^10.3.4
+
+  # Formatação de moeda (R$) e datas em pt-BR.
+  intl: ^0.20.2
+
+  # Leitura de QR Code e Code 128 com a câmera.
+  mobile_scanner: ^7.5.0
+
+  # Solicitação e tratamento da permissão de câmera no Android.
+  permission_handler: ^11.4.0
+
+  # Efeito skeleton (shimmer) durante o carregamento.
+  shimmer: ^3.0.0
+  fl_chart: ^1.3.2
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

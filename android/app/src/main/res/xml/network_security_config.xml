@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- HTTP liberado porque a API do My_mercado costuma rodar no PC da rede local
+         (ex.: http://192.168.0.10/My_mercado/api). O próprio app só aceita HTTP
+         para endereços locais (localhost, 10.x, 172.16-31.x, 192.168.x, *.local,
+         *.test); endereços da internet exigem HTTPS (ver lib/core/config/api_settings.dart). -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Somente builds de debug confiam em CAs instaladas pelo usuário,
+         facilitando testes locais com proxies. Release mantém apenas o sistema. -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>
